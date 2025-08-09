@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #f8f5f0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fffaf6;
+            padding: 2rem 1.5rem;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(120, 72, 48, 0.18), 0 1.5px 8px rgba(120, 72, 48, 0.10);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: #7c4d24;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        label {
+            font-size: 1rem;
+            color: #a67c52;
+            margin-bottom: 0.3rem;
+        }
+        input, textarea {
+            padding: 0.7rem;
+            border: 1px solid #e2cfc3;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+            background: #fff;
+        }
+        input:focus, textarea:focus {
+            border-color: #d4a373;
+            box-shadow: 0 0 0 2px #f3e9e1;
+            outline: none;
+        }
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.95rem;
+            margin-top: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .error-icon {
+            font-size: 1.1rem;
+        }
+        .success-message {
+            color: #2e7d32;
+            background: #eafaf1;
+            border-radius: 5px;
+            padding: 0.8rem 1rem;
+            margin-top: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.05rem;
+            justify-content: center;
+        }
+        button[type="submit"] {
+            background: linear-gradient(90deg, #d4a373 0%, #a67c52 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.9rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(120, 72, 48, 0.10);
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #a67c52 0%, #d4a373 100%);
+            box-shadow: 0 4px 16px rgba(120, 72, 48, 0.15);
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 1rem 0.5rem;
+                max-width: 95vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Us</h1>
+        <form id="contactForm" novalidate>
+            <div>
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required aria-required="true" autocomplete="name">
+                <div class="error-message" id="nameError" style="display:none;"><span class="error-icon">&#9888;</span><span></span></div>
+            </div>
+            <div>
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required aria-required="true" autocomplete="email">
+                <div class="error-message" id="emailError" style="display:none;"><span class="error-icon">&#9888;</span><span></span></div>
+            </div>
+            <div>
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="4" required aria-required="true"></textarea>
+                <div class="error-message" id="messageError" style="display:none;"><span class="error-icon">&#9888;</span><span></span></div>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="success-message" id="successMsg" style="display:none;"><span style="font-size:1.3rem;">&#10003;</span> Thank you for contacting us!</div>
+    </div>
+    <script>
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('fullName');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const messageError = document.getElementById('messageError');
+        const successMsg = document.getElementById('successMsg');
+
+        function validateEmail(email) {
+            // Simple email regex
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        function validateName(name) {
+            // Only alphabets, at least 3 letters
+            return /^[A-Za-z]{3,}(?: [A-Za-z]{3,})*$/.test(name.trim());
+        }
+        function validateMessage(msg) {
+            return msg.trim().length >= 10;
+        }
+
+        function showError(element, message) {
+            element.style.display = 'flex';
+            element.querySelector('span:last-child').textContent = message;
+        }
+        function hideError(element) {
+            element.style.display = 'none';
+            element.querySelector('span:last-child').textContent = '';
+        }
+
+        // Live validation for name
+        nameInput.addEventListener('input', function() {
+            const value = nameInput.value;
+            if (!value.trim()) {
+                showError(nameError, 'Full Name is required.');
+            } else if (!validateName(value)) {
+                showError(nameError, 'Only alphabets, at least 3 letters.');
+            } else {
+                hideError(nameError);
+            }
+        });
+
+        // Live validation for email
+        emailInput.addEventListener('input', function() {
+            const value = emailInput.value;
+            if (!value.trim()) {
+                showError(emailError, 'Email is required.');
+            } else if (!validateEmail(value)) {
+                showError(emailError, 'Please enter a valid email address.');
+            } else {
+                hideError(emailError);
+            }
+        });
+
+        // Live validation for message
+        messageInput.addEventListener('input', function() {
+            const value = messageInput.value;
+            if (!value.trim()) {
+                showError(messageError, 'Message is required.');
+            } else if (!validateMessage(value)) {
+                showError(messageError, 'Message must be at least 10 characters.');
+            } else {
+                hideError(messageError);
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+
+            // Name validation
+            if (!nameInput.value.trim()) {
+                showError(nameError, 'Full Name is required.');
+                valid = false;
+            } else if (!validateName(nameInput.value)) {
+                showError(nameError, 'Only alphabets, at least 3 letters.');
+                valid = false;
+            } else {
+                hideError(nameError);
+            }
+
+            // Email validation
+            if (!emailInput.value.trim()) {
+                showError(emailError, 'Email is required.');
+                valid = false;
+            } else if (!validateEmail(emailInput.value.trim())) {
+                showError(emailError, 'Please enter a valid email address.');
+                valid = false;
+            } else {
+                hideError(emailError);
+            }
+
+            // Message validation
+            if (!messageInput.value.trim()) {
+                showError(messageError, 'Message is required.');
+                valid = false;
+            } else if (!validateMessage(messageInput.value)) {
+                showError(messageError, 'Message must be at least 10 characters.');
+                valid = false;
+            } else {
+                hideError(messageError);
+            }
+
+            if (valid) {
+                form.reset();
+                successMsg.style.display = 'flex';
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            } else {
+                successMsg.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
